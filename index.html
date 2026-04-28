@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>단 월 ・ Character Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-1:    #0a0d14;
+    --bg-2:    #11151f;
+    --bg-card: #161b27;
+    --line:    #2a3142;
+    --line-d:  #1e2331;
+    --ink:     #ecebe4;
+    --mute:    #a4a59a;
+    --dim:     #6a6c70;
+    --moon:    #d4d8e6;
+    --gold:    #d4a857;
+    --blue:    #6f95c8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: var(--bg-1);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body {
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(111,149,200,0.08), transparent 55%),
+      var(--bg-1);
+    padding: 32px 24px 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  body::after {
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:99;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity:0.04; mix-blend-mode:overlay;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 1100px;
+    background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 100%);
+    border: 1px solid var(--line);
+    position: relative;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 36px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+  .card::before, .card::after {
+    content:""; position: absolute;
+    width: 16px; height: 16px;
+    border: 1px solid var(--gold);
+  }
+  .card::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+  .card::after  { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+  /* TOP META */
+  .top-meta {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px 16px;
+    border-bottom: 1px solid var(--line-d);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--dim);
+    text-transform: uppercase;
+  }
+  .top-meta .lt, .top-meta .rt { display:flex; gap:18px; align-items:center; }
+  .top-meta .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 8px var(--blue);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+  /* PORTRAIT */
+  .portrait {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .portrait img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: contrast(1.04) saturate(0.93);
+  }
+  .portrait::after {
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(180deg, transparent 60%, rgba(10,13,20,0.6) 100%);
+    pointer-events:none;
+  }
+  .portrait .corner {
+    position:absolute; width:14px; height:14px; border:1px solid var(--gold); z-index: 2;
+  }
+  .portrait .corner.tl { top:8px; left:8px; border-right:none; border-bottom:none; }
+  .portrait .corner.tr { top:8px; right:8px; border-left:none; border-bottom:none; }
+  .portrait .corner.bl { bottom:8px; left:8px; border-right:none; border-top:none; }
+  .portrait .corner.br { bottom:8px; right:8px; border-left:none; border-top:none; }
+  .portrait .id-tag {
+    position:absolute; bottom:14px; left:14px; right:14px; z-index:2;
+    display:flex; justify-content:space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.25em;
+    color: var(--mute); text-transform: uppercase;
+  }
+  .portrait .id-tag .l span { color: var(--gold); }
+
+  /* RIGHT */
+  .right-col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+
+  /* NAME */
+  .name-block {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-d);
+  }
+  .file-no {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.4em;
+    color: var(--blue); margin-bottom: 10px; text-transform: uppercase;
+  }
+  .name-ko {
+    font-family: 'Gowun Batang', serif; font-weight: 700;
+    font-size: clamp(56px, 8vw, 96px);
+    line-height: 0.95; letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .name-ko .gap { display:inline-block; width:0.35em; }
+  .name-ko .moon-ch {
+    color: var(--moon);
+    text-shadow: 0 0 30px rgba(212,216,230,0.25);
+  }
+  .name-en {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 16px; letter-spacing: 0.4em;
+    color: var(--mute); text-transform: uppercase; margin-top: 8px;
+  }
+
+  /* INFO LIST — simple two-column key/value rows */
+  .info-list {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 0;
+  }
+  .info-list .row {
+    display: contents;
+  }
+  .info-list .k,
+  .info-list .v {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-d);
+  }
+  .info-list .row:last-child .k,
+  .info-list .row:last-child .v {
+    border-bottom: none;
+  }
+  .info-list .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--dim);
+    text-transform: uppercase;
+    align-self: center;
+  }
+  .info-list .v {
+    font-family: 'Gowun Batang', serif;
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    align-self: center;
+  }
+  .info-list .v small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--mute);
+    font-weight: 400;
+    margin-left: 8px;
+    letter-spacing: 0.15em;
+  }
+
+  /* FOOTER */
+  .footer-line {
+    grid-column: 1 / -1;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 8px 4px; margin-top: 4px;
+    border-top: 1px solid var(--line-d);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.35em;
+    color: var(--dim); text-transform: uppercase;
+  }
+  .footer-line .moon-mini {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--moon); box-shadow: 0 0 8px var(--moon);
+    margin: 0 8px; display: inline-block; vertical-align: middle;
+  }
+
+  @keyframes fadeUp { from {opacity:0; transform: translateY(10px);} to {opacity:1; transform:none;} }
+  .card > * { animation: fadeUp 0.7s ease-out backwards; }
+  .top-meta { animation-delay: 0.05s; }
+  .portrait { animation-delay: 0.15s; }
+  .right-col { animation-delay: 0.25s; }
+  .footer-line { animation-delay: 0.35s; }
+
+  @media (max-width: 800px) {
+    body { padding: 16px 12px 40px; align-items: flex-start; }
+    .card { grid-template-columns: 1fr; padding: 20px; gap: 22px; }
+    .name-ko { font-size: 60px; }
+    .info-list { grid-template-columns: 110px 1fr; }
+    .top-meta .lt span:nth-child(2),
+    .top-meta .rt span:not(:last-child):not(.dot) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="card">
+
+  <div class="top-meta">
+    <div class="lt">
+      <span>Character Card</span>
+      <span>/</span>
+      <span>No. 0731</span>
+    </div>
+    <div class="rt">
+      <span>Status</span>
+      <span class="dot"></span>
+      <span>Active</span>
+    </div>
+  </div>
+
+  <!-- LEFT — PORTRAIT -->
+  <div class="portrait">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+    <img src="DanMoon.png" alt="단 월" />
+    <div class="id-tag">
+      <div class="l"><span>FILE_</span> 0731_DM</div>
+      <div class="r">PORTRAIT</div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-col">
+
+    <div class="name-block">
+      <div class="file-no">CHARACTER PROFILE</div>
+      <h1 class="name-ko">단<span class="gap"></span><span class="moon-ch">월</span></h1>
+      <div class="name-en">D &nbsp; A &nbsp; N &nbsp;&nbsp; M &nbsp; O &nbsp; O &nbsp; N</div>
+    </div>
+
+    <div class="info-list">
+      <div class="row">
+        <div class="k">Name</div>
+        <div class="v">단 월 <small>DAN MOON</small></div>
+      </div>
+      <div class="row">
+        <div class="k">Sex</div>
+        <div class="v">남성 <small>MALE</small></div>
+      </div>
+      <div class="row">
+        <div class="k">Birth</div>
+        <div class="v">2003. 07. 31 <small>LEO</small></div>
+      </div>
+      <div class="row">
+        <div class="k">Height</div>
+        <div class="v">178 cm <small>5'10"</small></div>
+      </div>
+      <div class="row">
+        <div class="k">Orientation</div>
+        <div class="v">양성애자 <small>BISEXUAL</small></div>
+      </div>
+      <div class="row">
+        <div class="k">MBTI</div>
+        <div class="v">ENFP <small>재기발랄한 활동가</small></div>
+      </div>
+      <div class="row">
+        <div class="k">Year</div>
+        <div class="v">2학년 <small>23학번 ・ 복학생</small></div>
+      </div>
+      <div class="row">
+        <div class="k">Major</div>
+        <div class="v">게임학과 <small>게임 프로그래밍 전공</small></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-line">
+    <span>Dan Moon ・ 단 월</span>
+    <span><span class="moon-mini"></span> 2026 ARCHIVE <span class="moon-mini"></span></span>
+    <span>No. 0731</span>
+  </div>
+
+</main>
+
+</body>
+</html>
